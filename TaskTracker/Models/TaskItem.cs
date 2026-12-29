@@ -1,7 +1,9 @@
-﻿using System.Net.NetworkInformation;
+﻿using System.Text.Json.Serialization;
 
 namespace TaskTracker.Models;
 
+[JsonDerivedType(typeof(FeatureTask), "feature")]
+[JsonDerivedType(typeof(BugTask), "bug")]
 public abstract class TaskItem
 {
     private string title = "";
