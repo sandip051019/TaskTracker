@@ -1,4 +1,5 @@
 ﻿using TaskTracker.Models;
+using TaskTracker.Services;
 
 namespace TaskTracker.Data;
 
@@ -16,6 +17,7 @@ public class TaskRepository : ITaskRepository
             }
         }
         tasks.Add(task);
+        Logger.Instance.Log($"Task {task.Id} added.");
     }
 
     public TaskItem FindById(int id)
@@ -37,12 +39,14 @@ public class TaskRepository : ITaskRepository
         task.AssignedTo = assignedTo;
         task.DueDate = dueDate;
         task.Priority = priority;
+        Logger.Instance.Log($"Task {id} updated.");
     }
 
     public void UpdateStatus(int id, Status status)
     {
         TaskItem task = FindById(id);
         task.Status = status;
+        Logger.Instance.Log($"Task {id} status changed to {status}.");
     }
 
     public List<TaskItem> GetAll()
