@@ -1,31 +1,22 @@
 ﻿using TaskTracker.Data;
 using TaskTracker.Models;
+using TaskTracker.Services;
 
-FileStorage storage = new FileStorage("tasks.json");
+// Load the saved tasks
+List<TaskItem> tasks = new FileStorage("tasks.json").Load();
 
-try
-{
-    List<TaskItem> tasks = storage.Load();
-    Console.WriteLine($"Loaded {tasks.Count} tasks.");
+Console.WriteLine("Sorted by date:");
+foreach (TaskItem task in new DateSort().Sort(tasks))
+    Console.WriteLine(task.GetDetails());
 
-    if (tasks.Count == 0)
-    {
-        tasks.Add(new FeatureTask { Id = 1, Title = "Add menu", AssignedTo = "Sita", DueDate = DateTime.Today.AddDays(3), Points = 5 });
-        tasks.Add(new BugTask { Id = 2, Title = "Fix login", AssignedTo = "Ram", DueDate = DateTime.Today.AddDays(-1), BugSteps = "Enter empty password" });
-        storage.Save(tasks);
-        Console.WriteLine("Saved 2 test tasks.");
-    }
+Console.WriteLine("\nSorted by priority:");
+foreach (TaskItem task in new PrioritySort().Sort(tasks))
+    Console.WriteLine(task.GetDetails());
 
-    foreach (TaskItem task in tasks)
-    {
-        Console.WriteLine(task.GetDetails());
-    }
-}
-catch (Exception ex) when (ex is InvalidDataException || ex is IOException || ex is UnauthorizedAccessException)
-{
-    Console.WriteLine(ex.Message);
-}
+// Try both kinds of search
+TaskSearch search = new TaskSearch();
 
+Console.WriteLine("\nID 2: " + search.ById(tasks, 2)?.GetDetails());
+Console.WriteLine("Name 'sita': " + search.ByName(tasks, "sita").Count + " found");
 
-Console.WriteLine("Press any key to exit...");
 Console.ReadKey();

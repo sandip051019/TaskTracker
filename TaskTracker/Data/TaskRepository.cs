@@ -5,12 +5,15 @@ namespace TaskTracker.Data;
 
 public class TaskRepository : ITaskRepository
 {
+    // List to store all the tasks.
     private List<TaskItem> tasks = new List<TaskItem>();
 
+    // Adds a new task to the list.
     public void Add(TaskItem task)
     {
         foreach (TaskItem item in tasks)
         {
+            // Checking if the task ID already exists.
             if (item.Id == task.Id)
             {
                 throw new InvalidOperationException("This ID already exists.");
@@ -20,6 +23,7 @@ public class TaskRepository : ITaskRepository
         Logger.Instance.Log($"Task {task.Id} added.");
     }
 
+    // Finds a task using its ID.
     public TaskItem FindById(int id)
     {
         foreach (TaskItem item in tasks)
@@ -32,6 +36,7 @@ public class TaskRepository : ITaskRepository
         throw new KeyNotFoundException("Task not found.");
     }
 
+    // Updates the details of an existing task.
     public void Update(int id, string title, string assignedTo, DateTime dueDate, Priority priority)
     {
         TaskItem task = FindById(id);
@@ -42,6 +47,7 @@ public class TaskRepository : ITaskRepository
         Logger.Instance.Log($"Task {id} updated.");
     }
 
+    // Changes the status of a task.
     public void UpdateStatus(int id, Status status)
     {
         TaskItem task = FindById(id);
@@ -49,6 +55,7 @@ public class TaskRepository : ITaskRepository
         Logger.Instance.Log($"Task {id} status changed to {status}.");
     }
 
+    // Returns the complete list of tasks.
     public List<TaskItem> GetAll()
     {
         return tasks;

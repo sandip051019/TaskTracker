@@ -2,6 +2,7 @@
 
 namespace TaskTracker.Data;
 
+// Interface containing the methods used for managing tasks.
 public interface ITaskRepository
 {
     void Add(TaskItem task);
