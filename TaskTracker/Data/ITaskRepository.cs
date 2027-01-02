@@ -10,4 +10,5 @@ public interface ITaskRepository
     void Update(int id, string title, string assignedTo, DateTime dueDate, Priority priority);
     void UpdateStatus(int id, Status status);
     List<TaskItem> GetAll();
+    void Delete(int id);
 }

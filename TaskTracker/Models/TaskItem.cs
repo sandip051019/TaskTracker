@@ -5,6 +5,7 @@ namespace TaskTracker.Models;
 // Base class for all types of tasks.
 [JsonDerivedType(typeof(FeatureTask), "feature")]
 [JsonDerivedType(typeof(BugTask), "bug")]
+[JsonDerivedType(typeof(GeneralTask), "general")]
 public abstract class TaskItem
 {
     private string title = "";

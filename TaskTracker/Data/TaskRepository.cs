@@ -55,6 +55,13 @@ public class TaskRepository : ITaskRepository
         Logger.Instance.Log($"Task {id} status changed to {status}.");
     }
 
+    // Removes a task using its ID.
+    public void Delete(int id)
+    {
+        tasks.Remove(FindById(id));
+        Logger.Instance.Log($"Task {id} deleted.");
+    }
+
     // Returns the complete list of tasks.
     public List<TaskItem> GetAll()
     {
